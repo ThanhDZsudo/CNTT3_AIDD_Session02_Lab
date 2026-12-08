@@ -102,10 +102,32 @@ function cmdDone(args) {
   console.log(`Đã xong #${todo.id}: ${todo.title}`);
 }
 
+function cmdRename(args) {
+  if (args.length !== 2) {
+    fail('Cách dùng: node todo.js rename <số> "<tên mới>"');
+  }
+  const id = parseId(args[0]);
+  if (id === null) {
+    fail(`Số việc không hợp lệ: ${args[0]}`);
+  }
+  const newTitle = args[1];
+  if (typeof newTitle !== 'string' || newTitle.trim() === '') {
+    fail('Tên việc không được rỗng.');
+  }
+  const data = loadData();
+  const todo = data.todos.find((item) => item.id === id);
+  if (!todo) {
+    fail(`Không tìm thấy việc #${id}.`);
+  }
+  todo.title = newTitle;
+  saveData(data);
+  console.log(`Đã đổi tên #${todo.id}: ${todo.title}`);
+}
+
 function main() {
   const [command, ...args] = process.argv.slice(2);
   if (!command) {
-    fail('Thiếu lệnh. Các lệnh hợp lệ: add, list, done.');
+    fail('Thiếu lệnh. Các lệnh hợp lệ: add, list, done, rename.');
   }
   switch (command) {
     case 'add':
@@ -117,8 +139,11 @@ function main() {
     case 'done':
       cmdDone(args);
       break;
+    case 'rename':
+      cmdRename(args);
+      break;
     default:
-      fail(`Lệnh không hợp lệ: ${command}. Các lệnh hợp lệ: add, list, done.`);
+      fail(`Lệnh không hợp lệ: ${command}. Các lệnh hợp lệ: add, list, done, rename.`);
   }
 }
 
