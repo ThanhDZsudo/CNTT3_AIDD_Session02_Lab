@@ -45,23 +45,67 @@ function parseId(raw) {
   return Number.isSafeInteger(num) ? num : null;
 }
 
+function isValidDateString(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) {
+    return false;
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    return false;
+  }
+  const utcDate = new Date(Date.UTC(year, month - 1, day));
+  return (
+    utcDate.getUTCFullYear() === year &&
+    utcDate.getUTCMonth() === month - 1 &&
+    utcDate.getUTCDate() === day
+  );
+}
+
 function cmdAdd(args) {
   if (args.length === 0) {
     fail('Thiếu tên việc.');
   }
-  if (args.length > 1) {
-    fail('Tham số không hợp lệ cho lệnh add.');
+  let title = null;
+  let due = null;
+
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    if (arg === '--due') {
+      if (due !== null) {
+        fail('Tham số --due bị lặp.');
+      }
+      if (i + 1 >= args.length) {
+        fail('Thiếu ngày hạn sau --due.');
+      }
+      const dateStr = args[i + 1];
+      if (!isValidDateString(dateStr)) {
+        fail(`Ngày hạn không hợp lệ (cần YYYY-MM-DD): ${dateStr}`);
+      }
+      due = dateStr;
+      i += 1;
+    } else if (title === null) {
+      title = arg;
+    } else {
+      fail('Tham số không hợp lệ cho lệnh add.');
+    }
   }
-  const title = args[0];
+
   if (typeof title !== 'string' || title.trim() === '') {
     fail('Tên việc không được rỗng.');
   }
+
   const data = loadData();
   const todo = {
     id: data.nextId,
     title,
     done: false,
   };
+  if (due !== null) {
+    todo.due = due;
+  }
   data.nextId += 1;
   data.todos.push(todo);
   saveData(data);
@@ -80,7 +124,8 @@ function cmdList(args) {
   const sorted = [...data.todos].sort((a, b) => a.id - b.id);
   for (const todo of sorted) {
     const mark = todo.done ? 'x' : ' ';
-    console.log(`#${todo.id} [${mark}] ${todo.title}`);
+    const dueSuffix = todo.due ? ` (hạn ${todo.due})` : '';
+    console.log(`#${todo.id} [${mark}] ${todo.title}${dueSuffix}`);
   }
 }
 
