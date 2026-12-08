@@ -2,8 +2,8 @@
 
 Mức AI: AI-2 (làm cùng Claude Code, ghi nhật ký).
 
-- Họ tên: nguyen thanh (cập nhật họ tên đầy đủ trước khi nộp)
-- Lớp: ... (cập nhật lớp trước khi nộp)
+- Họ tên: Nguyễn Tiến Thành
+- Lớp: K24-CNTT3
 - Bản Claude Code (`claude --version`): Không cài trên máy (thay bằng Antigravity theo yêu cầu)
 - Chế độ đã dùng: Giao việc từng bước theo đề (thay thế Claude Code Manual mode)
 - Ngày làm: 2026-12-08
