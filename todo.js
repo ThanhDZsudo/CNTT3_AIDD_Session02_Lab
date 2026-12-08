@@ -169,10 +169,28 @@ function cmdRename(args) {
   console.log(`Đã đổi tên #${todo.id}: ${todo.title}`);
 }
 
+function cmdDelete(args) {
+  if (args.length !== 1) {
+    fail('Cách dùng: node todo.js delete <số>');
+  }
+  const id = parseId(args[0]);
+  if (id === null) {
+    fail(`Số việc không hợp lệ: ${args[0]}`);
+  }
+  const data = loadData();
+  const idx = data.todos.findIndex((item) => item.id === id);
+  if (idx === -1) {
+    fail(`Không tìm thấy việc #${id}.`);
+  }
+  const [removed] = data.todos.splice(idx, 1);
+  saveData(data);
+  console.log(`Đã xóa #${removed.id}: ${removed.title}`);
+}
+
 function main() {
   const [command, ...args] = process.argv.slice(2);
   if (!command) {
-    fail('Thiếu lệnh. Các lệnh hợp lệ: add, list, done, rename.');
+    fail('Thiếu lệnh. Các lệnh hợp lệ: add, list, done, rename, delete.');
   }
   switch (command) {
     case 'add':
@@ -187,8 +205,11 @@ function main() {
     case 'rename':
       cmdRename(args);
       break;
+    case 'delete':
+      cmdDelete(args);
+      break;
     default:
-      fail(`Lệnh không hợp lệ: ${command}. Các lệnh hợp lệ: add, list, done, rename.`);
+      fail(`Lệnh không hợp lệ: ${command}. Các lệnh hợp lệ: add, list, done, rename, delete.`);
   }
 }
 
