@@ -2,8 +2,8 @@
 
 Mức AI: AI-0 (tự làm, không hỏi AI).
 
-- Họ tên: nguyen thanh (cập nhật họ tên đầy đủ trước khi nộp)
-- Lớp: ... (cập nhật lớp trước khi nộp)
+- Họ tên: Nguyễn Tiến Thành
+- Lớp: K24-CNTT3
 - Test trước khi sửa (`node ../chay_test.js`): `# tests 28`, `# pass 21`, `# fail 7`
 - Test sau khi sửa: `# tests 28`, `# pass 28`, `# fail 0`
 
