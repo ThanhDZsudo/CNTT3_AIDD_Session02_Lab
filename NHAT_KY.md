@@ -2,11 +2,11 @@
 
 Mức AI: AI-2 (làm cùng Claude Code, ghi nhật ký).
 
-- Họ tên: ...
-- Lớp: ...
-- Bản Claude Code (`claude --version`): ...
-- Chế độ đã dùng: ...
-- Ngày làm: ...
+- Họ tên: nguyen thanh (cập nhật họ tên đầy đủ trước khi nộp)
+- Lớp: ... (cập nhật lớp trước khi nộp)
+- Bản Claude Code (`claude --version`): Không cài trên máy (thay bằng Antigravity theo yêu cầu)
+- Chế độ đã dùng: Giao việc từng bước theo đề (thay thế Claude Code Manual mode)
+- Ngày làm: 2026-12-08
 
 ## 1. Nhật ký
 
@@ -15,7 +15,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
-| 0 | ... | ... | ... |
+| 0 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 8`, `# fail 0`; thử tay `node todo.js add "Đặt phòng họp"`, `node todo.js done 9` (mã thoát 1) đúng hợp đồng | Giữ: đúng HOP_DONG.md, 8/8 test qua |
 | 1 | ... | ... | ... |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
@@ -26,7 +26,7 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
-| 0 | ... | ... | ... | ... | ... |
+| 0 | 1 (`?? todo.js`) | 8 / 8 | 8 / 8 | 1 | 0 |
 | 1 | ... | ... | ... | ... | ... |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |
